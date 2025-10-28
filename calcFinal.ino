@@ -39,9 +39,9 @@ void loop() {
   bool operacion = digitalRead(selector);  // HIGH = suma, LOW = producto
   int resultado = operacion ? (n1 + n2) : (n1 * n2);
 
-  // Detectar overflow (más de 5 bits)
+  // Detectar overflow (más de 5 bits) // cambiar a 4 - 15
   bool overflow = resultado > 31;
-  if (overflow) resultado &= 0b11111;  // recorta a 5 bits
+  if (overflow) resultado &= 0b11111;  // recorta a 5 bits //
 
   // Mostrar resultado en LEDs
   for (int i = 0; i < 5; i++)
