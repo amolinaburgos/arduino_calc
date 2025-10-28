@@ -4,7 +4,7 @@ const int dipN2[4] = {4, 5, 6, 7};       // N2 bits 0–3 (LSB → MSB)
 const int selector = 8;                  // Switch: HIGH = suma, LOW = producto
 
 // === Salidas ===
-const int ledResultado[4] = {A5, A4, A3, A2,};  // Resultado (LSB → MSB)
+const int ledResultado[4] = {A5, A4, A3, A2};  // Resultado (LSB → MSB)
 const int ledParidad = 3;                          // LED verde: paridad par
 const int ledOverflow = 2;                         // LED naranja: overflow
 
@@ -19,7 +19,7 @@ void setup() {
   }
   pinMode(selector, INPUT_PULLUP);  // Pull-up interno → HIGH por defecto
 
-  for (int i = 0; i < 5; i++) pinMode(ledResultado[i], OUTPUT);
+  for (int i = 0; i < 4; i++) pinMode(ledResultado[i], OUTPUT);
   pinMode(ledParidad, OUTPUT);
   pinMode(ledOverflow, OUTPUT);
 }
@@ -39,9 +39,9 @@ void loop() {
   bool operacion = digitalRead(selector);  // HIGH = suma, LOW = producto
   int resultado = operacion ? (n1 + n2) : (n1 * n2);
 
-  // Detectar overflow (más de 4 bits)
+  // Detectar overflow (más de 5 bits) // cambiar a 4 15
   bool overflow = resultado > 15;
-  if (overflow) resultado &= 0b1111;  // recorta a 4 bits
+  if (overflow) resultado &= 0b1111;  // recorta a 5 bits
 
   // Mostrar resultado en LEDs
   for (int i = 0; i < 4; i++)
@@ -49,7 +49,7 @@ void loop() {
 
   // Calcular paridad par
   int count = 0;
-  for (int i = 0; i < 5; i++) if ((resultado >> i) & 1) count++;
+  for (int i = 0; i < 4; i++) if ((resultado >> i) & 1) count++;
   bool paridadPar = (count % 2 == 0);
 
   digitalWrite(ledOverflow, overflow);
@@ -72,7 +72,7 @@ void loop() {
   Serial.print("Resultado=");
   Serial.print(resultado);
   Serial.print(" (");
-  imprimirBinario(resultado, 5);
+  imprimirBinario(resultado, 4);
   Serial.print(")");
 
   Serial.print("  Overflow=");
